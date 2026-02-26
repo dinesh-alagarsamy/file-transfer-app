@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LAN File Transfer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>LAN File Transfer (WebRTC)</h1>
+
+    <section class="card">
+      <h2>Session Token</h2>
+      <div class="token-row">
+        <input type="text" id="tokenInput" placeholder="Enter session token" />
+        <button id="saveTokenBtn" type="button">Save Token</button>
+      </div>
+      <div id="tokenStatus" class="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>Connect to Server</h2>
+      <div class="connect-row">
+        <input type="text" id="serverUrlInput" placeholder="http://192.168.1.10:3000" />
+        <button id="openServerBtn" type="button">Open</button>
+      </div>
+      <div class="connect-actions">
+        <button id="scanBtn" type="button">Scan QR</button>
+        <button id="stopScanBtn" type="button">Stop Scan</button>
+      </div>
+      <div class="status" id="scanStatus"></div>
+      <div class="video-wrap">
+        <video id="scanVideo" playsinline></video>
+        <canvas id="scanCanvas"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Server QR Code</h2>
+      <div class="qr-row">
+        <select id="ipSelect"></select>
+        <span id="serverAddress"></span>
+      </div>
+      <canvas id="qrCanvas"></canvas>
+      <div class="status">Scan this QR from another device to open the server URL.</div>
+    </section>
+
+    <section class="card">
+      <h2>Peer Connection</h2>
+      <div class="peer-row">
+        <button id="connectBtn" type="button">Connect to Peer</button>
+        <button id="disconnectBtn" type="button">Disconnect</button>
+      </div>
+      <div class="status" id="peerStatus">Not connected.</div>
+    </section>
+
+    <section class="card">
+      <h2>Send Files (P2P)</h2>
+      <form id="uploadForm">
+        <input type="file" id="fileInput" multiple />
+        <button type="submit">Send</button>
+      </form>
+      <div id="dropZone" class="drop-zone">Drag & drop files here</div>
+      <div class="status" id="uploadStatus"></div>
+      <div class="status" id="speedStatus"></div>
+      <div id="uploadList" class="transfer-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Download Progress</h2>
+      <div class="progress">
+        <div id="downloadBar" class="bar"></div>
+      </div>
+      <div id="downloadStatus" class="status"></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

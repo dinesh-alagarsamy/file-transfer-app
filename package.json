@@ -1,0 +1,14 @@
+﻿{
+  "name": "file-transfer-app",
+  "version": "1.0.0",
+  "description": "LAN-based file transfer app",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0",
+    "express": "^4.19.2",
+    "ws": "^8.17.1"
+  }
+}
